@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio creativo de Mario Vázquez, estudiante de animación 3D, 2D y videojuegos.">
+    <title>Mario Vázquez | Portfolio Definitivo</title>
+
+    <!-- Lightbox2 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.12.0/css/lightbox.min.css">
+
+    <style>
+        /* 1. AJUSTES GENERALES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --fondo: #080c14;
+            --fondo-secundario: #101a2a;
+            --tarjeta: #121f31;
+            --tarjeta-clara: #192a40;
+            --azul: #55c8ff;
+            --azul-fuerte: #168ee5;
+            --violeta: #8c78ff;
+            --blanco: #f1f5fa;
+            --texto: #aab8ca;
+            --borde: rgba(157, 190, 225, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fondo);
+            color: var(--blanco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(31, 117, 184, 0.13), transparent 28%),
+                radial-gradient(circle at 88% 55%, rgba(104, 83, 205, 0.10), transparent 30%);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img, video {
+            max-width: 100%;
+        }
+
+        button, input, textarea {
+            font: inherit;
+        }
+
+        .contenedor {
+            width:  min(1180px, 86%);
+            margin: 0 auto;
+        }
+
+        .etiqueta {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--azul);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .etiqueta::before {
+            content: "";
+            width: 25px;
+            height: 1px;
+            background: var(--azul);
+        }
+
+        .titulo-seccion {
+            font-size: clamp(30px, 4vw, 48px);
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin: 12px 0 18px;
+        }
+
+        .texto-seccion {
+            max-width: 650px;
+            color: var(--texto);
+            font-size: 16px;
+        }
+
+        .acento {
+            color: var(--azul);
+        }
+
+        .revelar {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .revelar.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 2. HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid transparent;
+            transition: 0.35s;
+        }
+
+        header.scrolled {
+            padding: 12px 0;
+            background: rgba(8, 12, 20, 0.88);
+            border-bottom-color: var(--borde);
+            backdrop-filter: blur(16px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--azul);
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #c5d0df;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        nav ul a:hover,
+        nav ul a.activo {
+            color: var(--azul);
+        }
+
+        /* 3. INICIO */
+        #inicio {
+            min-height: 760px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            isolation: isolate;
+            padding: 150px 0 100px;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(8, 12, 20, 0.96) 0%, rgba(8, 12, 20, 0.82) 48%, rgba(8, 12, 20, 0.46) 100%),
+                url("imagenes/Banner.png") center/cover no-repeat;
+        }
+
+        #inicio::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(180deg, transparent 70%, var(--fondo) 100%);
+        }
+
+        .hero-contenido {
+            max-width: 790px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-disponible {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            margin-bottom: 28px;
+            border: 1px solid var(--borde);
+            border-radius: 30px;
+            background: rgba(16, 26, 42, 0.65);
+            color: #c8d6e7;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .punto {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #65e6a5;
+            box-shadow: 0 0 12px #65e6a5;
+        }
+
+        .hero-contenido h1 {
+            font-size: clamp(48px, 8vw, 100px);
+            line-height: 0.98;
+            letter-spacing: -5px;
+            margin-bottom: 25px;
+        }
+
+        .hero-contenido h1 span {
+            display: block;
+            color: transparent;
+            -webkit-text-stroke: 1.5px var(--azul);
+        }
+
+        .hero-contenido p {
+            max-width: 650px;
+            color: #c0ccdc;
+            font-size: clamp(16px, 2vw, 20px);
+            margin-bottom: 35px;
+        }
+
+        .hero-botones {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .boton {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 23px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .boton-principal {
+            background: var(--azul);
+            color: #07111d;
+            box-shadow: 0 0 25px rgba(85, 200, 255, 0.18);
+        }
+
+        .boton-principal:hover {
+            transform: translateY(-4px);
+            background: #8bdcff;
+            box-shadow: 0 8px 30px rgba(85, 200, 255, 0.3);
+        }
+
+        .boton-secundario {
+            border: 1px solid rgba(190, 210, 235, 0.3);
+            color: var(--blanco);
+        }
+
+        .boton-secundario:hover {
+            border-color: var(--azul);
+            color: var(--azul);
+            transform: translateY(-4px);
+        }
+
+        .hero-pie {
+            position: absolute;
+            bottom: 35px;
+            left: 7%;
+            right: 7%;
+            display: flex;
+            justify-content: space-between;
+            color: #8292a8;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-pie span:last-child {
+            color: var(--azul);
+        }
+
+        /* 4. SOBRE MÍ */
+        section {
+            padding: 115px 0;
+        }
+
+        #sobre-mi {
+            position: relative;
+        }
+
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .sobre-texto p {
+            color: var(--texto);
+            margin: 18px 0;
+            font-size: 16px;
+        }
+
+        .sobre-datos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .dato {
+            min-height: 135px;
+            padding: 22px;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            background: linear-gradient(145deg, rgba(25, 42, 64, 0.85), rgba(14, 24, 39, 0.85));
+            transition: 0.3s;
+        }
+
+        .dato:hover {
+            transform: translateY(-5px);
+            border-color: rgba(85, 200, 255, 0.55);
+        }
+
+        .dato strong {
+            display: block;
+            color: var(--azul);
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .dato span {
+            color: var(--texto);
+            font-size: 12px;
+        }
+
+        /* 5. HABILIDADES */
+        #habilidades {
+            background: linear-gradient(180deg, rgba(16, 26, 42, 0.55), rgba(8, 12, 20, 0.2));
+            border-top: 1px solid rgba(157, 190, 225, 0.07);
+            border-bottom: 1px solid rgba(157, 190, 225, 0.07);
+        }
+
+        .cabecera-centro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .cabecera-centro .etiqueta::before {
+            display: none;
+        }
+
+        .cabecera-centro .texto-seccion {
+            margin: 0 auto;
+        }
+
+        .habilidades {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+
+        .habilidad {
+            min-height: 205px;
+            padding: 28px 18px;
+            text-align: center;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            background: rgba(18, 31, 49, 0.8);
+            transition: 0.35s;
+        }
+
+        .habilidad:hover {
+            transform: translateY(-8px);
+            border-color: rgba(85, 200, 255, 0.65);
+            background: linear-gradient(145deg, #192d45, #101a2a);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+        }
+
+        .habilidad img {
+            width: 62px;
+            height: 62px;
+            object-fit: contain;
+            margin-bottom: 18px;
+            transition: 0.35s;
+        }
+
+        .habilidad:hover img {
+            transform: scale(1.1);
+        }
+
+        .habilidad h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .habilidad p {
+            color: var(--texto);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* 6. PROYECTOS */
+
+        #proyectos {
+            background: var(--fondo);
+        }
+
+        .proyectos-intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 30px;
+            margin-bottom: 45px;
+        }
+
+        .proyectos-intro .texto-seccion {
+            max-width: 420px;
+        }
+
+        .proyectos-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .proyecto {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 35px;
+            align-items: center;
+            padding: 22px;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            background: linear-gradient(115deg, rgba(20, 34, 53, 0.96), rgba(13, 22, 36, 0.96));
+            overflow: hidden;
+            transition: 0.35s;
+        }
+
+        .proyecto:hover {
+            transform: translateY(-5px);
+            border-color: rgba(85, 200, 255, 0.48);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .proyecto:nth-child(even) {
+            grid-template-columns: 0.85fr 1.15fr;
+        }
+
+        .proyecto:nth-child(even) .proyecto-media {
+            order: 2;
+        }
+
+        
+        .proyecto-media {
+            position: relative;
+            overflow: hidden;
+            border-radius: 9px;
+            background: #080c14;
+            aspect-ratio: 16 / 9;
+        }
+        
+        .proyecto-media iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: 0;
+        }
+        
+        .proyecto-media video,
+        .proyecto-media img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .proyecto-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 9px;
+            pointer-events: none;
+        }
+
+        .proyecto:hover .proyecto-media img {
+            transform: scale(1.035);
+        }
+
+        .proyecto-info {
+            padding: 18px 20px;
+        }
+
+        .numero-proyecto {
+            display: inline-block;
+            color: var(--azul);
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .proyecto-info h3 {
+            font-size: clamp(21px, 2.5vw, 29px);
+            line-height: 1.15;
+            margin-bottom: 17px;
+            letter-spacing: -0.5px;
+        }
+
+        .proyecto-info p {
+            color: var(--texto);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .tecnologias {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tecnologias span {
+            padding: 6px 10px;
+            border: 1px solid rgba(85, 200, 255, 0.2);
+            border-radius: 30px;
+            color: #9ddfff;
+            background: rgba(85, 200, 255, 0.06);
+            font-size: 10px;
+        }
+
+        /* 7. GALERÍA SECUNDARIA */
+        .otros-trabajos {
+            margin-top: 105px;
+        }
+
+        .otros-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 25px;
+            margin-bottom: 28px;
+        }
+
+        .otros-cabecera p {
+            max-width: 430px;
+            color: var(--texto);
+            font-size: 14px;
+        }
+
+        .galeria-imagenes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .galeria-imagenes a {
+            position: relative;
+            display: block;
+            overflow: hidden;
+            aspect-ratio: 1.25 / 1;
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            background: var(--tarjeta);
+        }
+
+        .galeria-imagenes a::after {
+            content: "AMPLIAR ↗";
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            padding: 5px 9px;
+            border-radius: 4px;
+            background: rgba(8, 12, 20, 0.78);
+            color: white;
+            font-size: 9px;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .galeria-imagenes a:hover::after {
+            opacity: 1;
+        }
+
+        .galeria-imagenes img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.5s, opacity 0.5s;
+        }
+
+        .galeria-imagenes a:hover img {
+            transform: scale(1.08);
+            opacity: 0.8;
+        }
+
+        /* 8. CONTACTO */
+        #contacto {
+            position: relative;
+            background:
+                radial-gradient(ellipse at 50% 100%, rgba(31, 117, 184, 0.16), transparent 55%),
+                #0c1421;
+            border-top: 1px solid var(--borde);
+        }
+
+        .contacto-contenido {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 65px;
+            align-items: start;
+        }
+
+        .contacto-texto h2 {
+            font-size: clamp(35px, 5vw, 58px);
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin: 15px 0 22px;
+        }
+
+        .contacto-texto p {
+            color: var(--texto);
+            margin-bottom: 28px;
+        }
+
+        .redes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .redes a {
+            padding: 9px 14px;
+            border: 1px solid var(--borde);
+            border-radius: 6px;
+            color: #c8d6e7;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .redes a:hover {
+            border-color: var(--azul);
+            color: var(--azul);
+            transform: translateY(-3px);
+        }
+
+        .formulario-contacto {
+            padding: 28px;
+            border: 1px solid var(--borde);
+            border-radius: 13px;
+            background: rgba(18, 31, 49, 0.75);
+        }
+
+        .form-fila {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .campo {
+            margin-bottom: 17px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 7px;
+            color: #d4deea;
+            font-size: 12px;
+        }
+
+        .campo input,
+        .campo textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid rgba(157, 190, 225, 0.17);
+            border-radius: 6px;
+            outline: none;
+            background: #0b1421;
+            color: white;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .campo input:focus,
+        .campo textarea:focus {
+            border-color: var(--azul);
+            box-shadow: 0 0 0 3px rgba(85, 200, 255, 0.08);
+        }
+
+        .campo textarea {
+            min-height: 125px;
+            resize: vertical;
+        }
+
+        .formulario-contacto button {
+            width: 100%;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .aviso-formulario {
+            margin-top: 12px;
+            color: #8292a8;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        /* 9. FOOTER */
+        footer {
+            padding: 25px 0;
+            border-top: 1px solid var(--borde);
+            background: #070a11;
+        }
+
+        .footer-contenido {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            color: #8292a8;
+            font-size: 11px;
+        }
+
+        .footer-contenido span {
+            color: var(--azul);
+        }
+
+        .volver-arriba {
+            color: var(--azul);
+            transition: 0.3s;
+        }
+
+        .volver-arriba:hover {
+            transform: translateY(-3px);
+        }
+
+        /* 10. TABLET */
+        @media (max-width: 1000px) {
+            .contenedor {
+                width: 90%;
+            }
+
+            nav ul {
+                gap: 17px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .sobre-grid {
+                gap: 35px;
+            }
+
+            .habilidades {
+                display: flex;
+                 flex-wrap: wrap;
+                 justify-content: center;
+                 gap: 16px;
+            }
+
+            .habilidad {
+                width: calc((100% - 32px) / 3);
+            }
+
+            .proyecto,
+            .proyecto:nth-child(even) {
+                grid-template-columns: 1fr 1fr;
+                gap: 18px;
+                padding: 17px;
+            }
+
+            .proyecto-info {
+                padding: 10px;
+            }
+
+            .galeria-imagenes {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .galeria-imagenes a {
+                width: calc((100% - 30px) / 3);
+            }
+
+            .contacto-contenido {
+                gap: 30px;
+            }
+        }
+
+        /* 11. MÓVIL */
+        @media (max-width: 700px) {
+            html {
+                scroll-padding-top: 120px;
+            }
+
+            header {
+                padding: 12px 0;
+                background: rgba(8, 12, 20, 0.94);
+                backdrop-filter: blur(14px);
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 8px 17px;
+            }
+
+            nav ul a {
+                font-size: 11px;
+            }
+
+            #inicio {
+                min-height: 690px;
+                padding: 175px 0 110px;
+                background-position: 60% center;
+                background-attachment: scroll;
+            }
+
+            .hero-contenido h1 {
+                font-size: clamp(48px, 13vw, 72px);
+                letter-spacing: -3px;
+            }
+
+            .hero-contenido p {
+                font-size: 16px;
+            }
+
+            .hero-pie {
+                bottom: 25px;
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+
+            .sobre-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .sobre-datos {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .dato {
+                min-height: 110px;
+                padding: 16px;
+            }
+
+            .dato strong {
+                font-size: 21px;
+            }
+
+            .habilidades {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .habilidad {
+                width: calc((100% - 12px) / 2);
+            }
+
+            .habilidad {
+                min-height: 180px;
+                padding: 22px 12px;
+            }
+
+            .proyectos-intro,
+            .otros-cabecera {
+                display: block;
+            }
+
+            .proyectos-intro .texto-seccion,
+            .otros-cabecera p {
+                margin-top: 12px;
+            }
+
+            .proyecto,
+            .proyecto:nth-child(even) {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 13px;
+            }
+
+            .proyecto:nth-child(even) .proyecto-media {
+                order: 0;
+            }
+
+            .proyecto-info {
+                padding: 12px 7px 15px;
+            }
+
+            .proyecto-info h3 {
+                font-size: 23px;
+            }
+
+            .proyecto-info p {
+                font-size: 13px;
+            }
+
+            .otros-trabajos {
+                margin-top: 75px;
+            }
+
+            .galeria-imagenes {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .contacto-contenido {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .formulario-contacto {
+                padding: 19px;
+            }
+
+            .form-fila {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .footer-contenido {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+
+            .revelar {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* 12. Colores y efectos */
+        :root {
+            --fondo: #070713;
+            --fondo-secundario: #111027;
+            --tarjeta: #17162f;
+            --tarjeta-clara: #242044;
+            --azul: #56e6ff;
+            --azul-fuerte: #328bff;
+            --violeta: #9a70ff;
+            --blanco: #f8f7ff;
+            --texto: #b9b7d2;
+            --borde: rgba(174, 151, 255, 0.22);
+            --rosa: #ff5db1;
+            --lima: #c7ff70;
+            --naranja: #ffad66;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at 8% 30%, rgba(70, 54, 180, 0.13), transparent 34%),
+                radial-gradient(ellipse at 90% 72%, rgba(0, 190, 255, 0.10), transparent 30%),
+                #070713;
+        }
+
+        body::before {
+            background:
+                radial-gradient(circle at 12% 15%, rgba(63, 95, 255, 0.20), transparent 26%),
+                radial-gradient(circle at 88% 22%, rgba(255, 65, 173, 0.12), transparent 25%),
+                radial-gradient(circle at 72% 83%, rgba(0, 219, 255, 0.12), transparent 28%);
+            animation: fondoRespira 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes fondoRespira {
+            from { opacity: 0.65; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.08); }
+        }
+
+        .etiqueta {
+            color: var(--lima);
+            letter-spacing: 3.5px;
+        }
+
+        .etiqueta::before {
+            width: 34px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--lima), var(--azul));
+            box-shadow: 0 0 12px rgba(199, 255, 112, 0.6);
+        }
+
+        .titulo-seccion {
+            letter-spacing: -2px;
+        }
+
+        .acento {
+            color: var(--rosa);
+            text-shadow: 0 0 22px rgba(255, 93, 177, 0.4);
+        }
+
+        /* Navegación con cristal y acentos de color */
+        header.scrolled {
+            background: rgba(8, 7, 23, 0.82);
+            border-bottom-color: rgba(86, 230, 255, 0.22);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.22);
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, var(--azul), var(--violeta), var(--rosa));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        nav ul a:hover,
+        nav ul a.activo {
+            color: var(--lima);
+            text-shadow: 0 0 16px rgba(199, 255, 112, 0.4);
+        }
+
+        /* Hero con halo, cuadrícula y tipografía degradada */
+        #inicio {
+            background:
+                linear-gradient(90deg, rgba(7, 7, 19, 0.96) 0%, rgba(7, 7, 19, 0.78) 48%, rgba(7, 7, 19, 0.34) 100%),
+                url("imagenes/Banner.png") center/cover no-repeat;
+        }
+
+        #inicio::before {
+            background:
+                linear-gradient(180deg, transparent 65%, #070713 100%),
+                radial-gradient(ellipse at 78% 42%, rgba(112, 67, 255, 0.24), transparent 34%);
+        }
+
+        #inicio::after {
+            content: "";
+            position: absolute;
+            width: 440px;
+            height: 440px;
+            right: 4%;
+            top: 18%;
+            z-index: -1;
+            border-radius: 50%;
+            border: 1px solid rgba(86, 230, 255, 0.22);
+            box-shadow:
+                0 0 70px rgba(86, 230, 255, 0.12),
+                inset 0 0 70px rgba(154, 112, 255, 0.10);
+            animation: orbita 18s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes orbita {
+            from { transform: rotate(0deg) scale(0.96); }
+            to { transform: rotate(360deg) scale(1.04); }
+        }
+
+        .hero-disponible {
+            border-color: rgba(199, 255, 112, 0.32);
+            background: rgba(15, 22, 35, 0.7);
+            box-shadow: 0 0 28px rgba(199, 255, 112, 0.06);
+        }
+
+        .hero-contenido h1 span {
+            background: linear-gradient(95deg, var(--azul) 5%, #9b83ff 48%, var(--rosa) 90%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-stroke: 0;
+            color: transparent;
+            filter: drop-shadow(0 0 28px rgba(100, 130, 255, 0.18));
+        }
+
+        .boton-principal {
+            background: linear-gradient(105deg, var(--azul), #9b8cff 60%, #ff82c2);
+            color: #080817;
+            box-shadow: 0 8px 30px rgba(91, 176, 255, 0.20);
+        }
+
+        .boton-principal:hover {
+            background: linear-gradient(105deg, #a5f5ff, #b5a5ff 60%, #ffadd6);
+            box-shadow: 0 10px 38px rgba(255, 93, 177, 0.24);
+        }
+
+        .boton-secundario {
+            border-color: rgba(154, 112, 255, 0.55);
+            background: rgba(154, 112, 255, 0.06);
+        }
+
+        .boton-secundario:hover {
+            border-color: var(--rosa);
+            color: #ff9bcf;
+        }
+
+        .hero-pie span:last-child {
+            color: var(--lima);
+        }
+
+        /* Sobre mí */
+        .dato {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, rgba(34, 31, 72, 0.88), rgba(14, 20, 42, 0.9));
+        }
+
+        .dato::after {
+            content: "";
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            right: -35px;
+            bottom: -45px;
+            border-radius: 50%;
+            background: rgba(86, 230, 255, 0.12);
+            filter: blur(2px);
+        }
+
+        .dato:nth-child(2)::after { background: rgba(255, 93, 177, 0.16); }
+        .dato:nth-child(3)::after { background: rgba(154, 112, 255, 0.18); }
+        .dato:nth-child(4)::after { background: rgba(199, 255, 112, 0.13); }
+
+        .dato:nth-child(2) strong { color: #ff8bc8; }
+        .dato:nth-child(3) strong { color: #ae9aff; }
+        .dato:nth-child(4) strong { color: var(--lima); }
+
+        .dato:hover {
+            border-color: rgba(255, 93, 177, 0.55);
+            box-shadow: 0 12px 32px rgba(255, 93, 177, 0.08);
+        }
+
+        /* Habilidades fondos y halo */
+        #habilidades {
+            background:
+                radial-gradient(ellipse at 12% 50%, rgba(154, 112, 255, 0.12), transparent 38%),
+                radial-gradient(ellipse at 90% 30%, rgba(0, 202, 255, 0.10), transparent 35%),
+                linear-gradient(180deg, #101027, #0a0a19);
+            border-color: rgba(154, 112, 255, 0.15);
+        }
+
+        .habilidad {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(150deg, rgba(31, 31, 67, 0.9), rgba(15, 22, 43, 0.92));
+        }
+
+        .habilidad::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            background: linear-gradient(135deg, rgba(86, 230, 255, 0.12), transparent 48%, rgba(255, 93, 177, 0.10));
+            transition: 0.35s;
+        }
+
+        .habilidad:hover::before { opacity: 1; }
+
+        .habilidad:hover {
+            border-color: rgba(86, 230, 255, 0.65);
+            box-shadow: 0 14px 35px rgba(76, 113, 255, 0.15);
+        }
+
+        .habilidad:nth-child(2):hover { border-color: rgba(255, 93, 177, 0.7); }
+        .habilidad:nth-child(3):hover { border-color: rgba(255, 173, 102, 0.7); }
+        .habilidad:nth-child(4):hover { border-color: rgba(154, 112, 255, 0.8); }
+        .habilidad:nth-child(5):hover { border-color: rgba(199, 255, 112, 0.7); }
+
+        .habilidad h3,
+        .habilidad p,
+        .habilidad img {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Proyectos */
+        .proyecto {
+            position: relative;
+            background:
+                linear-gradient(120deg, rgba(27, 27, 57, 0.97), rgba(12, 20, 39, 0.98));
+            border-color: rgba(154, 112, 255, 0.18);
+        }
+
+        .proyecto::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 18%;
+            bottom: 18%;
+            width: 3px;
+            border-radius: 0 5px 5px 0;
+            background: linear-gradient(180deg, var(--azul), var(--violeta), var(--rosa));
+            opacity: 0.8;
+        }
+
+        .proyecto:nth-child(even)::before {
+            left: auto;
+            right: 0;
+        }
+
+        .proyecto:hover {
+            border-color: rgba(86, 230, 255, 0.48);
+            box-shadow: 0 20px 55px rgba(44, 68, 150, 0.18);
+        }
+
+        .numero-proyecto {
+            color: var(--lima);
+            letter-spacing: 2.5px;
+        }
+
+        .proyecto-info h3 {
+            background: linear-gradient(90deg, #fff, #b5caff 75%, #a7f1ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tecnologias span {
+            border-color: rgba(154, 112, 255, 0.28);
+            color: #c8baff;
+            background: rgba(154, 112, 255, 0.09);
+        }
+
+        .tecnologias span:nth-child(2n) {
+            border-color: rgba(86, 230, 255, 0.25);
+            color: #a3edff;
+            background: rgba(86, 230, 255, 0.07);
+        }
+
+        .proyecto-media {
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.32);
+        }
+
+        /* Galería */
+        .galeria-imagenes a {
+            border-color: rgba(154, 112, 255, 0.24);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        }
+
+        .galeria-imagenes a:hover {
+            border-color: var(--azul);
+            box-shadow: 0 12px 35px rgba(86, 230, 255, 0.14);
+        }
+
+        .galeria-imagenes a::after {
+            background: linear-gradient(90deg, rgba(42, 28, 91, 0.92), rgba(13, 52, 76, 0.92));
+            color: #e9faff;
+        }
+
+        /* Contacto con gradientes */
+        #contacto {
+            background:
+                radial-gradient(ellipse at 8% 70%, rgba(154, 112, 255, 0.17), transparent 42%),
+                radial-gradient(ellipse at 92% 15%, rgba(255, 93, 177, 0.12), transparent 35%),
+                linear-gradient(135deg, #11102b, #0b1424 65%, #10152b);
+            border-top-color: rgba(154, 112, 255, 0.2);
+        }
+
+        .contacto-texto h2 .acento {
+            background: linear-gradient(90deg, var(--azul), var(--violeta), var(--rosa));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .redes a {
+            border-color: rgba(154, 112, 255, 0.3);
+            background: rgba(154, 112, 255, 0.06);
+        }
+
+        .redes a:hover {
+            border-color: var(--rosa);
+            color: #ff9bcf;
+            box-shadow: 0 8px 24px rgba(255, 93, 177, 0.10);
+        }
+
+        .formulario-contacto {
+            background: rgba(20, 22, 48, 0.78);
+            border-color: rgba(154, 112, 255, 0.28);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+        }
+
+        .campo input,
+        .campo textarea {
+            background: rgba(7, 10, 25, 0.82);
+            border-color: rgba(154, 112, 255, 0.22);
+        }
+
+        .campo input:focus,
+        .campo textarea:focus {
+            border-color: var(--rosa);
+            box-shadow: 0 0 0 3px rgba(255, 93, 177, 0.09), 0 0 20px rgba(255, 93, 177, 0.08);
+        }
+
+        footer {
+            background: #060610;
+            border-top-color: rgba(154, 112, 255, 0.18);
+        }
+
+        .volver-arriba {
+            color: var(--lima);
+        }
+
+        .volver-arriba:hover {
+            text-shadow: 0 0 16px rgba(199, 255, 112, 0.45);
+        }
+
+        @media (max-width: 700px) {
+            #inicio::after {
+                width: 260px;
+                height: 260px;
+                right: -90px;
+                top: 23%;
+            }
+
+            .proyecto::before,
+            .proyecto:nth-child(even)::before {
+                left: 0;
+                right: auto;
+                top: 15px;
+                bottom: 15px;
+            }
+
+            .hero-pie span:first-child {
+                display: none;
+            }
+
+            .hero-pie {
+                justify-content: flex-end;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body::before,
+            #inicio::after {
+                animation: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <header id="cabecera">
+        <nav class="contenedor">
+            <a href="#inicio" class="logo">MARIO <span>VÁZQUEZ.</span></a>
+
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- INICIO -->
+        <section id="inicio">
+            <div class="contenedor">
+                <div class="hero-contenido revelar">
+                    <div class="hero-disponible">
+                        <span class="punto"></span>
+                        ESTUDIANTE · ARTISTA DIGITAL
+                    </div>
+
+                    <h1>MARIO <span>VÁZQUEZ.</span></h1>
+
+                    <p>
+                        Explorando el mundo de la animación, el modelado 3D
+                        y la creación de experiencias digitales.
+                        Ideas que toman forma a través de la creatividad.
+                    </p>
+
+                    <div class="hero-botones">
+                        <a href="#proyectos" class="boton boton-principal">Explorar proyectos ↗</a>
+                        <a href="#sobre-mi" class="boton boton-secundario">Conóceme</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-pie">
+                
+                <span>DISEÑO · ANIMACIÓN · 3D</span>
+            </div>
+        </section>
+
+        <!-- SOBRE MÍ -->
+        <section id="sobre-mi">
+            <div class="contenedor sobre-grid">
+                <div class="sobre-texto revelar">
+                    <span class="etiqueta">Un poco sobre mí</span>
+                    <h2 class="titulo-seccion">Creatividad, técnica y muchas ideas<span class="acento">.</span></h2>
+
+                    <p>
+                        Soy Mario Vázquez, estudiante de Animación 3D, 2D y
+                        entornos interactivos y videojuegos.
+                    </p>
+
+                    <p>
+                        Me interesa especialmente el mundo de la creación digital,
+                        desde el modelado y la animación 3D hasta la ilustración
+                        y el diseño de videojuegos. Disfruto experimentando con
+                        diferentes herramientas y técnicas para transformar ideas
+                        en proyectos visuales.
+                    </p>
+
+                    <p>
+                        Soy una persona creativa, curiosa y con muchas ganas de
+                        aprender, mejorar y afrontar nuevos retos. Mi objetivo es
+                        seguir creciendo profesionalmente y encontrar mi propio
+                        estilo dentro de la industria creativa.
+                    </p>
+                </div>
+
+                <div class="sobre-datos revelar">
+                    <div class="dato">
+                        <strong>3D</strong>
+                        <span>Modelado y entornos digitales</span>
+                    </div>
+                    <div class="dato">
+                        <strong>2D</strong>
+                        <span>Ilustración y animación</span>
+                    </div>
+                    <div class="dato">
+                        <strong>CG</strong>
+                        <span>Creación digital</span>
+                    </div>
+                    <div class="dato">
+                        <strong>∞</strong>
+                        <span>Curiosidad por aprender</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HABILIDADES -->
+        <section id="habilidades">
+            <div class="contenedor">
+                <div class="cabecera-centro revelar">
+                    <span class="etiqueta">Caja de herramientas</span>
+                    <h2 class="titulo-seccion">Habilidades<span class="acento">.</span></h2>
+                    <p class="texto-seccion">
+                        Algunos de los programas y herramientas que utilizo
+                        durante mi proceso creativo.
+                    </p>
+                </div>
+
+                <div class="habilidades">
+                    <article class="habilidad revelar">
+                        <img src="imagenes/blender_logo.webp" alt="Logo de Blender">
+                        <h3>Blender</h3>
+                        <p>Modelado y animación 3D</p>
+                    </article>
+
+                    <article class="habilidad revelar">
+                        <img src="imagenes/Premiere_logo.webp" alt="Logo de Premiere Pro">
+                        <h3>Premiere Pro</h3>
+                        <p>Edición y montaje audiovisual</p>
+                    </article>
+
+                    <article class="habilidad revelar">
+                        <img src="imagenes/Photoshop_logo.webp" alt="Logo de Photoshop">
+                        <h3>Photoshop</h3>
+                        <p>Edición y diseño de imágenes</p>
+                    </article>
+
+                    <article class="habilidad revelar">
+                        <img src="imagenes/After_effects_logo.webp" alt="Logo de After Effects">
+                        <h3>After Effects</h3>
+                        <p>Composición y efectos visuales</p>
+                    </article>
+
+                    <article class="habilidad revelar">
+                        <img src="imagenes/Krita_logo.webp" alt="Logo de Krita">
+                        <h3>Krita</h3>
+                        <p>Ilustración y animación 2D</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROYECTOS -->
+        <section id="proyectos">
+            <div class="contenedor">
+                <div class="proyectos-intro revelar">
+                    <div>
+                        <span class="etiqueta">Selección de trabajos</span>
+                        <h2 class="titulo-seccion">Proyectos destacados<span class="acento">.</span></h2>
+                    </div>
+                    <p class="texto-seccion">
+                        Una selección de ejercicios y proyectos realizados
+                        durante mi formación, explorando distintas técnicas
+                        y disciplinas creativas.
+                    </p>
+                </div>
+
+                <div class="proyectos-lista">
+
+                    <article class="proyecto revelar">
+                        <div class="proyecto-media">
+                            <iframe width="560" height="315" src="https://www.youtube.com/embed/jbLcvLqqU30?si=RgZDw28kxNBCWma6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="proyecto-info">
+                            <span class="numero-proyecto">01 / MODELADO 3D</span>
+                            <h3>Multicámara Lowpoly</h3>
+                            <p>
+                                Creación de un entorno 3D de estilo low-poly en Blender,
+                                presentado mediante diferentes planos de cámara.
+                            </p>
+                            <div class="tecnologias">
+                                <span>Blender</span>
+                                <span>Modelado 3D</span>
+                                <span>Cámaras</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="proyecto revelar">
+                        <div class="proyecto-media">
+                            <iframe width="560" height="315" src="https://www.youtube.com/embed/PC02ypPsMoE?si=MnYm1CYPHjVOA-cN" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="proyecto-info">
+                            <span class="numero-proyecto">02 / ENTORNOS 3D</span>
+                            <h3>Habitación 3D</h3>
+                            <p>
+                                Modelado y ambientación de una habitación en Blender,
+                                con diferentes movimientos y encuadres de cámara.
+                            </p>
+                            <div class="tecnologias">
+                                <span>Blender</span>
+                                <span>Modelado 3D</span>
+                                <span>Iluminación</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="proyecto revelar">
+                        <div class="proyecto-media">
+                            <img src="proyectos/Vázquez_Mario_Movimiento_Animal.gif" alt="Animación 2D de movimiento animal">
+                        </div>
+                        <div class="proyecto-info">
+                            <span class="numero-proyecto">03 / ANIMACIÓN 2D</span>
+                            <h3>Movimiento animal</h3>
+                            <p>
+                                Animación 2D de movimiento animal realizada mediante
+                                ilustración y animación fotograma a fotograma. Los
+                                personajes fueron dibujados en Krita, mientras que
+                                el escenario y la animación se desarrollaron en Photoshop.
+                            </p>
+                            <div class="tecnologias">
+                                <span>Photoshop</span>
+                                <span>Krita</span>
+                                <span>Animación 2D</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="proyecto revelar">
+                        <div class="proyecto-media">
+                            <iframe width="560" height="315" src="https://www.youtube.com/embed/H76dcZzRqHc?si=8o-FkH-SBBCOcTtA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="proyecto-info">
+                            <span class="numero-proyecto">04 / SIMULACIÓN</span>
+                            <h3>Simulación Soft Body</h3>
+                            <p>
+                                Ejercicio de simulación física en Blender para observar
+                                el comportamiento de diferentes objetos en movimiento.
+                            </p>
+                            <div class="tecnologias">
+                                <span>Blender</span>
+                                <span>Simulación física</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="proyecto revelar">
+                        <div class="proyecto-media">
+                            <iframe width="560" height="315" src="https://www.youtube.com/embed/VSMNxuvppUA?si=Ea1_hcFElZB00hZj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="proyecto-info">
+                            <span class="numero-proyecto">05 / EDICIÓN AUDIOVISUAL</span>
+                            <h3>Montaje creativo</h3>
+                            <p>
+                                Ejercicio de edición y montaje audiovisual realizado
+                                en Adobe Premiere Pro, trabajando el ritmo y la
+                                composición de los elementos visuales.
+                            </p>
+                            <div class="tecnologias">
+                                <span>Premiere Pro</span>
+                                <span>Edición de vídeo</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- GALERÍA SECUNDARIA -->
+                <div class="otros-trabajos">
+                    <div class="otros-cabecera revelar">
+                        <div>
+                            <span class="etiqueta">Otros trabajos</span>
+                            <h2 class="titulo-seccion">Otros trabajos<span class="acento">.</span></h2>
+                        </div>
+                        <p>
+                            Una pequeña colección de renders, pruebas y piezas
+                            visuales de otros ejercicios creativos.
+                        </p>
+                    </div>
+
+                    <div class="galeria-imagenes">
+                        <a class="revelar" href="proyectos/agua.gif" data-lightbox="otros-proyectos" data-title="Animación 2D">
+                            <img src="proyectos/agua.gif" alt="Animación 2D de agua">
+                        </a>
+                        </a>
+                        <a class="revelar" href="proyectos/diosa360.gif" data-lightbox="otros-proyectos" data-title="Personaje 360">
+                            <img src="proyectos/diosa360.gif" alt="Personaje 3D en rotación">
+                        </a>
+                        <a class="revelar" href="proyectos/lowpolyimagen.png" data-lightbox="otros-proyectos" data-title="Render Lowpoly">
+                            <img src="proyectos/lowpolyimagen.png" alt="Render de entorno low-poly">
+                        </a>
+                        <a class="revelar" href="proyectos/habitacionimagen.png" data-lightbox="otros-proyectos" data-title="Render habitación">
+                            <img src="proyectos/habitacionimagen.png" alt="Render de habitación">
+                        </a>
+                        <a class="revelar" href="proyectos/escenario_diosa.jpg" data-lightbox="otros-proyectos" data-title="Escenario">
+                            <img src="proyectos/escenario_diosa.jpg" alt="Escenario 3D">
+                        </a>
+                        <a class="revelar" href="proyectos/dinamic.gif" data-lightbox="otros-proyectos" data-title="Dynamic Paint">
+                            <img src="proyectos/dinamic.gif" alt="Prueba de Dynamic Paint">
+                        </a>
+                        <a class="revelar" href="proyectos/Vázquez_Mario_PArtículas.gif" data-lightbox="otros-proyectos" data-title="Partículas">
+                            <img src="proyectos/Vázquez_Mario_PArtículas.gif" alt="Simulación de partículas">
+                        </a>
+                        <a class="revelar" href="proyectos/luxo.gif" data-lightbox="otros-proyectos" data-title="Animación breve y modelado">
+                            <img src="proyectos/luxo.gif" alt="Animación breve y modelado">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto">
+            <div class="contenedor contacto-contenido">
+                <div class="contacto-texto revelar">
+                    <span class="etiqueta">¿Hablamos?</span>
+                    <h2>¿Tienes una idea?<br><span class="acento">Démosle forma.</span></h2>
+                    <p>
+                        Si quieres conocer más sobre mis trabajos o tienes
+                        alguna propuesta, puedes encontrarme en mis redes.
+                    </p>
+
+                    <div class="redes">
+
+                        <a href="#" target="_blank" rel="noopener">Instagram ↗</a>
+                        <a href="#" target="_blank" rel="noopener">ArtStation ↗</a>
+                        <a href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+                    </div>
+                </div>
+
+                <form class="formulario-contacto revelar">
+                    <div class="form-fila">
+                        <div class="campo">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" placeholder="Tu nombre">
+                        </div>
+                        <div class="campo">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" id="correo" placeholder="tu@email.com">
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="asunto">Asunto</label>
+                        <input type="text" id="asunto" placeholder="¿De qué quieres hablar?">
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" placeholder="Escribe tu mensaje..."></textarea>
+                    </div>
+
+                    <button type="button" class="boton boton-principal">Enviar mensaje ↗</button>
+                    
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="contenedor footer-contenido">
+            <p>© 2026 Mario Vázquez. Todos los derechos reservados.</p>
+            <a href="#inicio" class="volver-arriba">VOLVER ARRIBA</a>
+        </div>
+    </footer>
+
+    <!-- JQUERY Y LIGHTBOX2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.12.0/js/lightbox.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+            // Cambia el aspecto de la barra al desplazarse
+            function cambiarCabecera() {
+                if ($(window).scrollTop() > 40) {
+                    $("#cabecera").addClass("scrolled");
+                } else {
+                    $("#cabecera").removeClass("scrolled");
+                }
+            }
+
+            cambiarCabecera();
+            $(window).on("scroll", cambiarCabecera);
+
+            // Aparición progresiva de los elementos
+            function revelarElementos() {
+                $(".revelar").each(function () {
+                    var posicion = $(this).offset().top;
+                    var ventana = $(window).scrollTop() + $(window).height() - 60;
+
+                    if (posicion < ventana) {
+                        $(this).addClass("visible");
+                    }
+                });
+            }
+
+            revelarElementos();
+            $(window).on("scroll", revelarElementos);
+
+            // Resalta en el menú la sección que se está viendo
+            $(window).on("scroll", function () {
+                var posicionActual = $(window).scrollTop() + 150;
+
+                $("main section").each(function () {
+                    var inicio = $(this).offset().top;
+                    var final = inicio + $(this).outerHeight();
+                    var id = $(this).attr("id");
+
+                    if (posicionActual >= inicio && posicionActual < final) {
+                        $("nav ul a").removeClass("activo");
+                        $('nav ul a[href="#' + id + '"]').addClass("activo");
+                    }
+                });
+            });
+
+            // Configuración de Lightbox
+            lightbox.option({
+                "resizeDuration": 250,
+                "wrapAround": true,
+                "fadeDuration": 250,
+                "imageFadeDuration": 250
+            });
+
+        });
+    </script>
+
+</body>
+</html>
